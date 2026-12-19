@@ -1,0 +1,8 @@
+# Akhir baris LF agar konsisten di semua sistem.
+*.md text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+LICENSE text eol=lf
+
+# Sertakan Markdown dalam statistik bahasa repositori.
+*.md linguist-detectable=true -linguist-documentation
