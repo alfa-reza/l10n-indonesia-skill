@@ -1,0 +1,110 @@
+stages:
+  - package
+  - release
+
+workflow:
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^v[0-9]+\.[0-9]+\.[0-9]+$/'
+
+variables:
+  GITHUB_REPO: "alfa-reza/l10n-indonesia-skill"
+  GH_VERSION: "2.62.0"
+
+package:
+  stage: package
+  image: alpine:3.21
+  before_script:
+    - apk add --no-cache zip git coreutils
+  script:
+    - test -f skills/l10n-id/SKILL.md
+    - test -f skills/l10n-id/LICENSE
+    - mkdir -p dist
+    - ZIP_NAME="l10n-id-${CI_COMMIT_TAG}.zip"
+    - (cd skills && zip -r -q "../dist/${ZIP_NAME}" l10n-id)
+    - (cd dist && sha256sum "${ZIP_NAME}" > SHA256SUMS.txt)
+    - |
+      NOTES="$(git tag -l --format='%(contents)' "${CI_COMMIT_TAG}" | sed '/^[[:space:]]*$/d' || true)"
+      if [ -z "${NOTES}" ]; then
+        NOTES="Rilis ${CI_COMMIT_TAG} untuk Agent Skill \`l10n-id\`. Unduh \`${ZIP_NAME}\` lalu impor ke klien yang mendukung Agent Skills."
+      fi
+      printf '%s\n' "${NOTES}" > dist/RELEASE_NOTES.md
+    - ls -lh dist/
+    - cat dist/SHA256SUMS.txt
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+
+release_gitlab:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/cli:latest
+  needs:
+    - job: package
+      artifacts: true
+  variables:
+    GLAB_ENABLE_CI_AUTOLOGIN: "true"
+  before_script:
+    - apk add --no-cache curl jq
+  script:
+    - |
+      ZIP_NAME="l10n-id-${CI_COMMIT_TAG}.zip"
+      PACKAGE_URL="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/l10n-id/${CI_COMMIT_TAG}"
+      curl --fail-with-body --header "JOB-TOKEN: ${CI_JOB_TOKEN}" \
+        --upload-file "dist/${ZIP_NAME}" "${PACKAGE_URL}/${ZIP_NAME}"
+      curl --fail-with-body --header "JOB-TOKEN: ${CI_JOB_TOKEN}" \
+        --upload-file "dist/SHA256SUMS.txt" "${PACKAGE_URL}/SHA256SUMS.txt"
+      ASSETS_JSON="$(jq -cn \
+        --arg zip_name "${ZIP_NAME}" \
+        --arg zip_url "${PACKAGE_URL}/${ZIP_NAME}" \
+        --arg sum_url "${PACKAGE_URL}/SHA256SUMS.txt" \
+        '[{"name": $zip_name, "url": $zip_url, "link_type": "package"}, {"name": "SHA256SUMS.txt", "url": $sum_url, "link_type": "other"}]')"
+      glab release create "${CI_COMMIT_TAG}" \
+        --name "${CI_COMMIT_TAG}" \
+        --notes-file dist/RELEASE_NOTES.md \
+        --ref "${CI_COMMIT_SHA}" \
+        --assets-links "${ASSETS_JSON}"
+
+release_github:
+  stage: release
+  image: alpine:3.21
+  needs:
+    - job: package
+      artifacts: true
+  before_script:
+    - apk add --no-cache curl tar ca-certificates git
+    - curl -fsSL "https://github.com/cli/cli/releases/download/v${GH_VERSION}/gh_${GH_VERSION}_linux_amd64.tar.gz" -o /tmp/gh.tar.gz
+    - tar -xzf /tmp/gh.tar.gz -C /tmp
+    - install -m 0755 "/tmp/gh_${GH_VERSION}_linux_amd64/bin/gh" /usr/local/bin/gh
+  script:
+    - |
+      if [ -z "${GITHUB_TOKEN:-}" ]; then
+        echo "GITHUB_TOKEN belum diset di GitLab CI/CD Variables." >&2
+        exit 1
+      fi
+      export GH_TOKEN="${GITHUB_TOKEN}"
+      echo "Menunggu commit ${CI_COMMIT_SHA} tersedia di mirror GitHub (${GITHUB_REPO})..."
+      for i in $(seq 1 24); do
+        if gh api "repos/${GITHUB_REPO}/commits/${CI_COMMIT_SHA}" --silent 2>/dev/null; then
+          echo "Commit sudah sinkron di GitHub."
+          break
+        fi
+        if [ "${i}" -eq 24 ]; then
+          echo "Commit belum muncul di GitHub setelah timeout." >&2
+          exit 1
+        fi
+        sleep 10
+      done
+      if gh release view "${CI_COMMIT_TAG}" --repo "${GITHUB_REPO}" >/dev/null 2>&1; then
+        gh release upload "${CI_COMMIT_TAG}"
+          "dist/l10n-id-${CI_COMMIT_TAG}.zip"
+          "dist/SHA256SUMS.txt"
+          --repo "${GITHUB_REPO}" --clobber
+      else
+        gh release create "${CI_COMMIT_TAG}"
+          "dist/l10n-id-${CI_COMMIT_TAG}.zip"
+          "dist/SHA256SUMS.txt"
+          --repo "${GITHUB_REPO}"
+          --title "${CI_COMMIT_TAG}"
+          --notes-file dist/RELEASE_NOTES.md
+          --target "${CI_COMMIT_SHA}"
+      fi
