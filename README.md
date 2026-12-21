@@ -9,10 +9,10 @@ Satu Agent Skill terpadu untuk lokalisasi produk digital bahasa Indonesia (`id`,
 ## Instalasi
 
 ```bash
-npx skills add https://gitlab.com/alfa-reza/l10n-indonesia-skills
+npx skills add https://gitlab.com/alfa-reza/l10n-indonesia-skill
 ```
 
-Paket ZIP dari folder `skills/l10n-id` juga dapat diimpor pada klien yang mendukung Agent Skills.
+Atau unduh arsip `l10n-id-<versi>.zip` dari halaman **Releases** (di [GitLab](https://gitlab.com/alfa-reza/l10n-indonesia-skill/-/releases) atau mirror [GitHub](https://github.com/alfa-reza/l10n-indonesia-skill/releases)), lalu impor ke klien yang mendukung Agent Skills.
 
 ## Struktur
 

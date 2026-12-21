@@ -1,0 +1,120 @@
+version: 2.1
+
+jobs:
+  release:
+    docker:
+      - image: cimg/base:stable
+    environment:
+      GITLAB_REPO: alfa-reza/l10n-indonesia-skill
+      GITHUB_REPO: alfa-reza/l10n-indonesia-skill
+      GH_VERSION: "2.62.0"
+      GLAB_VERSION: "1.53.0"
+    steps:
+      - checkout
+
+      - run:
+          name: Validate skill and package release archive
+          command: |
+            set -euo pipefail
+            TAG="${CIRCLE_TAG:?CIRCLE_TAG must be set}"
+            echo "Packaging release ${TAG}..."
+
+            test -f skills/l10n-id/SKILL.md
+            test -f skills/l10n-id/LICENSE
+
+            if ! command -v zip >/dev/null 2>&1; then
+              sudo apt-get update -qq && sudo apt-get install -y -qq zip >/dev/null
+            fi
+
+            mkdir -p dist
+            ZIP_NAME="l10n-id-${TAG}.zip"
+            (cd skills && zip -r -q "../dist/${ZIP_NAME}" l10n-id)
+            (cd dist && sha256sum "${ZIP_NAME}" > SHA256SUMS.txt)
+
+            ls -lh dist/
+            cat dist/SHA256SUMS.txt
+
+            NOTES="$(git tag -l --format='%(contents)' "${TAG}" | sed '/^[[:space:]]*$/d' || true)"
+            if [ -z "${NOTES}" ]; then
+              NOTES="Rilis ${TAG} untuk Agent Skill \`l10n-id\`. Unduh \`${ZIP_NAME}\` lalu impor ke klien yang mendukung Agent Skills."
+            fi
+            printf '%s\n' "${NOTES}" > dist/RELEASE_NOTES.md
+
+      - store_artifacts:
+          path: dist
+          destination: release
+
+      - run:
+          name: Install gh and glab CLIs
+          command: |
+            set -euo pipefail
+            mkdir -p "${HOME}/.local/bin"
+
+            curl -fsSL "https://github.com/cli/cli/releases/download/v${GH_VERSION}/gh_${GH_VERSION}_linux_amd64.tar.gz" -o /tmp/gh.tar.gz
+            tar -xzf /tmp/gh.tar.gz -C /tmp
+            install -m 0755 "/tmp/gh_${GH_VERSION}_linux_amd64/bin/gh" "${HOME}/.local/bin/gh"
+
+            curl -fsSL "https://gitlab.com/gitlab-org/cli/-/releases/v${GLAB_VERSION}/downloads/glab_${GLAB_VERSION}_linux_amd64.tar.gz" -o /tmp/glab.tar.gz
+            tar -xzf /tmp/glab.tar.gz -C /tmp
+            install -m 0755 "/tmp/bin/glab" "${HOME}/.local/bin/glab"
+
+            echo 'export PATH="${HOME}/.local/bin:${PATH}"' >> "${BASH_ENV}"
+            "${HOME}/.local/bin/gh" --version
+            "${HOME}/.local/bin/glab" --version
+
+      - run:
+          name: Create GitLab release
+          command: |
+            set -euo pipefail
+            : "${GITLAB_TOKEN:?Set GITLAB_TOKEN in CircleCI project env vars}"
+            TAG="${CIRCLE_TAG}"
+            ZIP_PATH="dist/l10n-id-${TAG}.zip"
+
+            glab release create "${TAG}" "${ZIP_PATH}" dist/SHA256SUMS.txt \
+              --repo "${GITLAB_REPO}" \
+              --name "${TAG}" \
+              --notes-file dist/RELEASE_NOTES.md \
+              --ref "${CIRCLE_SHA1}"
+
+      - run:
+          name: Wait for GitHub mirror commit and create GitHub release
+          command: |
+            set -euo pipefail
+            : "${GITHUB_TOKEN:?Set GITHUB_TOKEN in CircleCI project env vars}"
+            export GH_TOKEN="${GITHUB_TOKEN}"
+            TAG="${CIRCLE_TAG}"
+            ZIP_PATH="dist/l10n-id-${TAG}.zip"
+
+            echo "Waiting for commit ${CIRCLE_SHA1} on GitHub mirror (${GITHUB_REPO})..."
+            for i in $(seq 1 24); do
+              if gh api "repos/${GITHUB_REPO}/commits/${CIRCLE_SHA1}" --silent 2>/dev/null; then
+                echo "Commit synced to GitHub."
+                break
+              fi
+              if [ "${i}" -eq 24 ]; then
+                echo "Commit not yet mirrored to GitHub after timeout." >&2
+                exit 1
+              fi
+              sleep 10
+            done
+
+            if gh release view "${TAG}" --repo "${GITHUB_REPO}" >/dev/null 2>&1; then
+              echo "Updating existing GitHub release ${TAG}..."
+              gh release upload "${TAG}" "${ZIP_PATH}" dist/SHA256SUMS.txt --repo "${GITHUB_REPO}" --clobber
+            else
+              gh release create "${TAG}" "${ZIP_PATH}" dist/SHA256SUMS.txt \
+                --repo "${GITHUB_REPO}" \
+                --title "${TAG}" \
+                --notes-file dist/RELEASE_NOTES.md \
+                --target "${CIRCLE_SHA1}"
+            fi
+
+workflows:
+  release:
+    jobs:
+      - release:
+          filters:
+            tags:
+              only: /^v[0-9]+\.[0-9]+\.[0-9]+$/
+            branches:
+              ignore: /.*/
