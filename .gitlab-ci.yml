@@ -43,13 +43,26 @@ release_gitlab:
       artifacts: true
   variables:
     GLAB_ENABLE_CI_AUTOLOGIN: "true"
+  before_script:
+    - apk add --no-cache curl jq
   script:
-    - glab release create "${CI_COMMIT_TAG}"
-        "dist/l10n-id-${CI_COMMIT_TAG}.zip"
-        "dist/SHA256SUMS.txt"
-        --name "${CI_COMMIT_TAG}"
-        --notes-file dist/RELEASE_NOTES.md
-        --ref "${CI_COMMIT_SHA}"
+    - |
+      ZIP_NAME="l10n-id-${CI_COMMIT_TAG}.zip"
+      PACKAGE_URL="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/l10n-id/${CI_COMMIT_TAG}"
+      curl --fail-with-body --header "JOB-TOKEN: ${CI_JOB_TOKEN}" \
+        --upload-file "dist/${ZIP_NAME}" "${PACKAGE_URL}/${ZIP_NAME}"
+      curl --fail-with-body --header "JOB-TOKEN: ${CI_JOB_TOKEN}" \
+        --upload-file "dist/SHA256SUMS.txt" "${PACKAGE_URL}/SHA256SUMS.txt"
+      ASSETS_JSON="$(jq -cn \
+        --arg zip_name "${ZIP_NAME}" \
+        --arg zip_url "${PACKAGE_URL}/${ZIP_NAME}" \
+        --arg sum_url "${PACKAGE_URL}/SHA256SUMS.txt" \
+        '[{"name": $zip_name, "url": $zip_url, "link_type": "package"}, {"name": "SHA256SUMS.txt", "url": $sum_url, "link_type": "other"}]')"
+      glab release create "${CI_COMMIT_TAG}" \
+        --name "${CI_COMMIT_TAG}" \
+        --notes-file dist/RELEASE_NOTES.md \
+        --ref "${CI_COMMIT_SHA}" \
+        --assets-links "${ASSETS_JSON}"
 
 release_github:
   stage: release
