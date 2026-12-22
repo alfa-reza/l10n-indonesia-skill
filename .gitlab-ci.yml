@@ -95,16 +95,16 @@ release_github:
         sleep 10
       done
       if gh release view "${CI_COMMIT_TAG}" --repo "${GITHUB_REPO}" >/dev/null 2>&1; then
-        gh release upload "${CI_COMMIT_TAG}"
-          "dist/l10n-id-${CI_COMMIT_TAG}.zip"
-          "dist/SHA256SUMS.txt"
+        gh release upload "${CI_COMMIT_TAG}" \
+          "dist/l10n-id-${CI_COMMIT_TAG}.zip" \
+          "dist/SHA256SUMS.txt" \
           --repo "${GITHUB_REPO}" --clobber
       else
-        gh release create "${CI_COMMIT_TAG}"
-          "dist/l10n-id-${CI_COMMIT_TAG}.zip"
-          "dist/SHA256SUMS.txt"
-          --repo "${GITHUB_REPO}"
-          --title "${CI_COMMIT_TAG}"
-          --notes-file dist/RELEASE_NOTES.md
+        gh release create "${CI_COMMIT_TAG}" \
+          "dist/l10n-id-${CI_COMMIT_TAG}.zip" \
+          "dist/SHA256SUMS.txt" \
+          --repo "${GITHUB_REPO}" \
+          --title "${CI_COMMIT_TAG}" \
+          --notes-file dist/RELEASE_NOTES.md \
           --target "${CI_COMMIT_SHA}"
       fi
