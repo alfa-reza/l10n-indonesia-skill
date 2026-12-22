@@ -1,11 +1,10 @@
 # Istilah lintas aplikasi
 
-Alternatif kerja untuk menyelesaikan konflik, bukan daftar padanan wajib atau urutan preferensi. Pilih berdasarkan konsep, audiens, termbase, UI, dan keterkenalan pengguna. Benar di KBBI tidak otomatis bagus di UX: pertahankan istilah Inggris/serapan yang lazim bila padanan kamusnya asing bagi pengguna. Bentuk yang berbeda tidak otomatis salah.
+Alternatif kerja untuk menyelesaikan konflik, bukan daftar padanan wajib atau urutan preferensi. Pilih berdasarkan konsep, audiens, termbase, UI, dan keterkenalan pengguna. Benar di KBBI tidak otomatis bagus di UX: pertahankan istilah Inggris/serapan yang lazim bila padanan kamusnya asing bagi pengguna. Layanan publik, hukum, dan pemerintahan umumnya menuntut ragam baku penuh; produk konsumer/SaaS dapat memakai padanan alami atau serapan yang dikenal luas. Bentuk yang berbeda tidak otomatis salah.
 
 | Istilah sumber | Contoh pilihan | Alternatif/konteks |
 | --- | --- | --- |
 | file | file / berkas | Sesuaikan dengan glosarium dan audiens produk; bukan folder. |
-| folder | folder | Direktori pada istilah filesystem jika tepat. |
 | directory | direktori | Folder bila merujuk objek UI yang sama. |
 | path | jalur | `path` pada konteks konfigurasi/teknis; literal jangan diubah. |
 | edit | edit / ubah / sunting | Pilih sesuai UX, produk, dan ruang tombol (`Edit`/`Ubah` ringkas untuk tombol kecil; `Sunting` lazim di aplikasi dokumen/konten). |
@@ -26,8 +25,10 @@ Alternatif kerja untuk menyelesaikan konflik, bukan daftar padanan wajib atau ur
 | dashboard | dasbor / dashboard | Pilih sesuai register dan kebiasaan pengguna produk. |
 | toolbar / sidebar | bilah alat / bilah sisi | Pertahankan istilah resmi fitur bila berbeda. |
 | clipboard | clipboard / papan klip | Sesuaikan audiens. |
-| tooltip | petunjuk | Tooltip jika nama komponen teknis. |
 | shortcut | pintasan | Pintasan keyboard, bukan selalu jalur pendek. |
+| account | akun / rekening | `akun` untuk profil/login sistem; `rekening` untuk finansial/perbankan. |
+| password / passcode | kata sandi / PIN atau kode sandi | Bedakan kata sandi alfanumerik dari PIN numerik di UI seluler. |
+| share | bagikan / share | `bagikan` baku dan netral; `share` lazim di aplikasi sosial/kasual bila mengikuti konvensi produk. |
 | upload / download | unggah / unduh | Upload/download sesuai istilah produk. |
 | remove / delete / detach | keluarkan atau lepaskan / hapus / lepaskan | Tentukan apakah objek hilang atau hanya asosiasinya. |
 | clear / reset | kosongkan / atur ulang | `setel ulang` atau `reset` sesuai gaya proyek; reset memulihkan keadaan awal, clear mengosongkan isi (tidak selalu hapus permanen). |
@@ -36,11 +37,9 @@ Alternatif kerja untuk menyelesaikan konflik, bukan daftar padanan wajib atau ur
 | import / export | impor / ekspor | Simpan bukan selalu ekspor. |
 | sort / filter / group | urutkan / filter atau saring / kelompokkan | Filter dapat berupa efek visual atau penyaringan data. |
 | view / display / show | lihat atau tampilan / tampilkan atau layar / tampilkan | Tentukan fungsi kata. |
-| clean | bersihkan | Berbeda dari `clear` (kosongkan) dan `delete` (hapus). |
 | item / entry / record | item / entri / rekaman atau catatan | Record sebagai aksi berbeda. |
 | layer / level / tier | lapisan / tingkat atau level / tingkatan | Jangan disamakan tanpa konteks. |
 | library / collection | pustaka / koleksi | Pustaka kode, media, dan perpustakaan fisik berbeda. |
-| clip | klip | Klip media bukan isi clipboard (`papan klip`/`clipboard`). |
 | free / trial / subscription | gratis atau bebas / uji coba / langganan | Free space berbeda dari free of charge. |
 | cache / cookie | cache / cookie | Hindari `tembolok` dan `kuki` di UI umum kecuali glosarium proyek menetapkannya. |
 | server / bandwidth | server / bandwidth | Hindari `peladen` dan `lebar pita` di UI umum kecuali diminta. |

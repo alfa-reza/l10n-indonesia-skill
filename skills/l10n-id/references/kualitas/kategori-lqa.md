@@ -18,11 +18,9 @@ Status: `terkonfirmasi`, `preferensi`, `perlu konteks`, `false positive`, `diper
 
 | Contoh sumber → target saat ini | Penilaian |
 | --- | --- |
-| `Hello %{name}` → `Halo %{nama}` | Technical: rujukan variabel berubah. |
 | `Created by %{user} on %{date}` → `Pada %{date}, dibuat oleh %{user}` | Sah jika placeholder bernama mendukung perubahan urutan. |
-| `File` → `File` | Tidak otomatis untranslated; istilah resmi atau serapan yang digunakan produk dapat sah. |
+| `File` → `File` | Tidak otomatis untranslated; istilah resmi atau serapan produk dapat sah. |
 | `Edit profile` → `Ubah profil` | Preferensi/sah sesuai konteks, jangan paksa `Sunting profil`. |
-| `Cancel renewal` → `Hapus akun` | Accuracy (kritis): tindakan dan objek keliru. |
 
 Format ringkas jika pengguna tidak memberi format lain (tambah kolom kategori/dampak/status bila audit formal diminta):
 
