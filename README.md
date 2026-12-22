@@ -22,7 +22,7 @@ Setelah terpasang, minta agen menggunakan `l10n-id` sesuai tugas. Contoh:
 
 ## Cakupan & Struktur
 
-Seluruh 47 file referensi disimpan di `skills/l10n-id/references/` dalam 10 kategori, dan dimuat agen secara selektif sesuai konteks:
+Seluruh 51 file referensi disimpan di `skills/l10n-id/references/` dalam 10 kategori, dan dimuat agen secara selektif sesuai konteks:
 
 - **Bahasa, antarmuka, dan kualitas:** `bahasa/`, `antarmuka/`, `kualitas/`
 - **Format katalog:** `format/` (Gettext, ICU/Fluent, Android/iOS, Qt, Flutter ARB, JSON/YAML/i18next, XLIFF, MDX, dan format string umum)
