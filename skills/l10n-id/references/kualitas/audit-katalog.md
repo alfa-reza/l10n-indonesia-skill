@@ -14,6 +14,6 @@ Pilih pemeriksaan sesuai masalah dan cakupan; gunakan parser daripada pencarian 
 
 Pada audit diff, bandingkan sumber lama/baru dan target; pesan yang kehilangan informasi setelah perubahan sumber perlu diperiksa meski tidak ditandai fuzzy. Pada audit penuh, catat cakupan aktual dan perluas pemeriksaan keluarga string jika pola berulang.
 
-Pisahkan kesalahan bahasa dari bug i18n sumber, preferensi gaya, dan kekurangan bukti. Jangan menyimpulkan kegagalan runtime dari dugaan atau menganggap validator lulus berarti teks benar. Temuan dapat menyertakan lokasi/key, bukti, dampak, usulan, dan status; gunakan [kategori LQA](kategori-lqa.md) jika diminta.
+Pisahkan kesalahan bahasa dari bug i18n sumber, preferensi gaya, dan kekurangan bukti. Jangan menyimpulkan kegagalan runtime dari dugaan atau menganggap validator lulus berarti teks benar. Temuan dapat menyertakan lokasi/key, bukti, dampak, usulan, dan status; gunakan modul kategori LQA jika diminta.
 
 Jika file hasil generate ditemukan, telusuri sumber yang berwenang sebelum edit dan ikuti proses regenerasi proyek. Untuk perbaikan, periksa perubahan key, placeholder, markup, status terjemahan, dan diff yang tidak terkait. Jangan menambah klaim hasil pengujian yang belum dilakukan.

@@ -1,7 +1,5 @@
 # Foto, gambar raster, vektor dan ilustrasi
 
-Pilihan di bawah merupakan usulan berdasarkan konsep, bukan padanan wajib. Ikuti definisi dan termbase proyek.
-
 | Sumber | Padanan atau pertimbangan |
 | --- | --- |
 | image / picture / photo / canvas | gambar / gambar / foto / kanvas; kanvas bukan selalu gambar final. |

@@ -1,0 +1,7 @@
+# Flutter ARB, JSON/YAML, XLIFF dan Markdown/MDX
+
+- **Flutter ARB (`.arb`):** pertahankan `@@locale`, kunci pesan, nama placeholder, dan objek metadata `@key` (`description`, `placeholders`, `type`, `format`). Gunakan sintaks ICU di dalam nilai bila sumber memakainya; jangan menerjemahkan metadata mesin.
+- **i18next / JSON & YAML:** jaga struktur kunci, namespace, dan token interpolasi (`{{var}}`, `%{var}`, `{var}`). Untuk plural CLDR bahasa Indonesia (`id`), cukup gunakan varian `other` (mis. `key_other`); jangan memaksa `_one` kecuali aplikasi memang memerlukan kunci literal khusus. Pada YAML, beri tanda kutip pada nilai string yang dapat terbaca sebagai boolean/null (`yes`, `no`, `on`, `off`, `true`, `false`, `null`).
+- **XLIFF 2.x (`.xlf`, `.xliff`):** pertahankan `srcLang`, `trgLang`, struktur `<unit>/<segment>`, dan elemen inline (`<ph>`, `<pc>`, `<sc>`, `<ec>`) beserta atribut `id`/`equiv`/`disp`. Edit hanya `<target>` dan perbarui atribut `state` sesuai alur proyek.
+- **Markdown / MDX (docs-as-code):** terjemahkan per dokumen utuh agar konteks terjaga. Pertahankan kunci frontmatter, nama komponen JSX/MDX, properti kode, dan tautan kode. Jika judul diterjemahkan dan dirujuk oleh tautan internal `#anchor`, gunakan explicit heading ID (mis. `{#anchor-asli}`) atau perbarui seluruh rujukan tautannya secara konsisten.
+- **TMS (Weblate/Crowdin/Pontoon):** periksa komentar konteks, flag validator, dan glosarium proyek; jangan menonaktifkan check kualitas tanpa alasan yang terverifikasi.

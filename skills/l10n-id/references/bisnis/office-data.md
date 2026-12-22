@@ -1,7 +1,5 @@
 # Dokumen, spreadsheet, presentasi, PDF dan data
 
-Pilihan di bawah merupakan usulan berdasarkan konsep, bukan padanan wajib. Ikuti definisi dan termbase proyek.
-
 | Sumber | Padanan atau pertimbangan |
 | --- | --- |
 | document / file / page / sheet | dokumen / berkas atau file / halaman / lembar; bukan objek yang sama. |

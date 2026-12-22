@@ -1,7 +1,5 @@
 # Audio, DAW dan pemutar musik
 
-Pilihan di bawah merupakan usulan berdasarkan konsep, bukan padanan wajib. Ikuti definisi dan termbase proyek.
-
 | Sumber | Padanan atau pertimbangan |
 | --- | --- |
 | track / clip / channel | trek atau track / klip / kanal; trek edit tidak sama dengan lagu; kanal mono/stereo berbeda dari trek. |

@@ -1,3 +1,4 @@
 interface:
   display_name: "Lokalisasi Indonesia"
   short_description: "Lokalisasi, audit, LQA, dan post-editing bahasa Indonesia."
+  default_prompt: "Gunakan $l10n-id untuk menerjemahkan, mengaudit, atau melakukan LQA teks bahasa Indonesia sesuai konteks aplikasi."

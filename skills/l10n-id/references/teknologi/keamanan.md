@@ -24,3 +24,4 @@ Padanan kerja; jangan samakan konsep yang konsekuensinya berbeda.
 | sign / signature | tanda tangani / tanda tangan | Tanda tangan digital bukan sekadar masuk akun. |
 
 - Jangan melemahkan peringatan pencabutan akses, penghapusan, privasi, atau pengiriman data. Bedakan persetujuan (consent) dari izin teknis (permission); jangan mengubah cakupan atau pihak yang menerima data.
+- Untuk konteks hukum dan kepatuhan pelindungan data Indonesia (UU PDP), gunakan istilah baku bila relevan: `pengendali data pribadi` (data controller), `prosesor data pribadi` (data processor), `subjek data pribadi` (data subject), `penilaian dampak pelindungan data pribadi` (DPIA), dan `pejabat/petugas pelindungan data pribadi` (DPO).

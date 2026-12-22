@@ -1,7 +1,5 @@
 # Video editor, animasi linimasa dan pemutar video
 
-Pilihan di bawah merupakan usulan berdasarkan konsep, bukan padanan wajib. Ikuti definisi dan termbase proyek.
-
 | Sumber | Padanan atau pertimbangan |
 | --- | --- |
 | timeline / track / clip / sequence | linimasa atau timeline / trek / klip / sekuens; bukan daftar lagu. |
@@ -19,4 +17,4 @@ Pilihan di bawah merupakan usulan berdasarkan konsep, bukan padanan wajib. Ikuti
 | codec / container / bitrate | kodek / kontainer atau format wadah / laju bit; MP4 dan H.264 bukan jenis yang sama. |
 | in point / out point / marker | titik masuk / titik keluar / penanda; cek konvensi editor. |
 
-Contoh: `Trim clip to playhead` → `Pangkas klip hingga posisi playhead` jika tepat; `Crop to 16:9` → `Pangkas ke rasio 16:9`. Jaga timecode, fps, resolusi, codec, zona render, dan perbedaan penyuntingan destruktif/nondestruktif. Untuk teks subtitel aktual, gunakan referensi [subtitel-voice](subtitel-voice.md), bukan sekadar istilah UI.
+Contoh: `Trim clip to playhead` → `Pangkas klip hingga posisi playhead` jika tepat; `Crop to 16:9` → `Pangkas ke rasio 16:9`. Jaga timecode, fps, resolusi, codec, zona render, dan perbedaan penyuntingan destruktif/nondestruktif. Untuk teks subtitel aktual, gunakan modul subtitel-voice, bukan sekadar istilah UI.

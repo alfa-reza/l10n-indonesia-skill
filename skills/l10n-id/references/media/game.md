@@ -1,7 +1,5 @@
 # Game, hiburan interaktif dan narasi
 
-Pilihan di bawah merupakan usulan berdasarkan konsep, bukan padanan wajib. Ikuti definisi dan termbase proyek.
-
 | Sumber | Padanan atau pertimbangan |
 | --- | --- |
 | play / resume / pause / quit | mainkan atau mulai / lanjutkan / jeda / keluar; play video biasanya putar. |
@@ -17,5 +15,7 @@ Pilihan di bawah merupakan usulan berdasarkan konsep, bukan padanan wajib. Ikuti
 | respawn / revive / restart | muncul kembali / hidupkan kembali / mulai ulang; mekanisme berbeda. |
 | achievement / trophy / score | pencapaian / trofi / skor; jangan tukar kategori. |
 | party / guild / matchmaking | grup atau party / guild atau serikat / pencarian lawan atau matchmaking; party bukan pesta dalam konteks grup. |
+| banner / pull / pity / drop rate | banner / gacha atau tarik / jaminan pity / peluang drop; jaga angka peluang dan ketentuan undian. |
+| meta / nerf / battle pass / AFK | meta / nerf atau pengurangan kekuatan / battle pass / AFK; gunakan istilah yang lazim di komunitas genre terkait. |
 
-Pertahankan karakterisasi, relasi, honorifik, lore, humor, gender bila bermakna, dan perbedaan suara narator vs UI. Jangan memformalkan dialog menjadi `Anda` secara otomatis. Periksa variabel nama pemain, item yang memiliki gender di sumber, jumlah hadiah, markup warna, input glyph, tombol konsol, panjang nama item, dan concatenation. Nama karakter/skill unik boleh dilokalkan jika pedoman IP mengizinkan; jangan mengarang lore baru.
+Pertahankan karakterisasi, relasi, honorifik, lore, humor, gender bila bermakna, dan perbedaan suara narator vs UI. Jangan memformalkan dialog menjadi `Anda` secara otomatis. Periksa variabel nama pemain, item yang memiliki gender di sumber, jumlah hadiah, markup warna, input glyph, tombol konsol, panjang nama item (teks Indonesia rata-rata 8-20% lebih panjang dari Inggris di UI sempit), dan concatenation. Nama karakter/skill unik boleh dilokalkan jika pedoman IP mengizinkan; jangan mengarang lore baru.

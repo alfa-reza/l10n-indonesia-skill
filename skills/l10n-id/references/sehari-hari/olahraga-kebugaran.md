@@ -10,4 +10,4 @@
 | fixture / draw / standings | Jadwal pertandingan / seri atau undian / klasemen. |
 | heart rate zone / target / intensity | Zona denyut jantung / target / intensitas. |
 
-Jaga angka, unit, durasi, zona, urutan dan instruksi keselamatan. Jangan mengubah perhitungan kalori atau target; istilah kesehatan yang berisiko perlu modul [kesehatan](../sains/kesehatan.md). Bahasa motivasi hanya sesuai suara sumber, bukan menambah janji hasil.
+Jaga angka, unit, durasi, zona, urutan dan instruksi keselamatan. Jangan mengubah perhitungan kalori atau target; istilah kesehatan yang berisiko perlu modul kesehatan. Bahasa motivasi hanya sesuai suara sumber, bukan menambah janji hasil.

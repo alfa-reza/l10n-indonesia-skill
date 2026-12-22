@@ -10,5 +10,6 @@
 | patient / provider / caregiver | Pasien / penyedia layanan / pendamping atau pengasuh sesuai peran. |
 | HR / HRV / recovery | Denyut jantung / variabilitas denyut jantung / pemulihan; HR dalam konteks ini bukan SDM. |
 | fasting / baseline / range | Puasa / nilai awal atau acuan / rentang; jangan samakan batas rujukan dan diagnosis. |
+| generic / brand name / OTC / prescription-only | Nama generik / merek dagang / obat bebas / obat keras (dengan resep); pertahankan nama generik (INN) dan nomenklatur BPOM/Kemenkes bila relevan. |
 
 Jaga instruksi klinis, kontraindikasi, angka, unit, jenis tes, batas dan negasi; jangan membuat diagnosis atau saran baru. Jika makna berisiko tidak jelas, cari sumber resmi perangkat dan minta tinjauan pakar. Gunakan terminologi klinis yang dipakai institusi dan yang dapat dipahami pasien.

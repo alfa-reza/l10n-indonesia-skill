@@ -22,5 +22,6 @@ Padanan kerja, bukan kewajiban.
 | archive / compress / extract | arsipkan / kompres / ekstrak | Arsip tidak selalu terkompresi. |
 | sync / backup / restore | sinkronkan / cadangkan / pulihkan | Sinkronisasi bukan pencadangan. |
 | airplane mode / hotspot | mode pesawat / hotspot atau titik akses | Ikuti platform. |
+| prepaid / postpaid / FUP / roaming | prabayar / pascabayar / FUP / roaming | Bedakan `active period` (masa aktif) dari `grace period` (masa tenggang); jaga istilah jaringan rumah (`mesh`, `band steering`, `port forwarding`). |
 
 - Pertahankan path, nama mount point, alamat, nama protokol dan satuan yang ditentukan runtime. Jangan ubah makna pilihan penghapusan lokal/cloud.

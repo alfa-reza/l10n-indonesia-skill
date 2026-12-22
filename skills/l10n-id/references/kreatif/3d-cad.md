@@ -1,7 +1,5 @@
 # Pemodelan 3D, CAD, animasi dan desain teknik
 
-Pilihan di bawah merupakan usulan berdasarkan konsep, bukan padanan wajib. Ikuti definisi dan termbase proyek.
-
 | Sumber | Padanan atau pertimbangan |
 | --- | --- |
 | mesh / vertex / edge / face | mesh atau jaring / verteks atau titik sudut / rusuk / muka; konsep topologi berbeda. |

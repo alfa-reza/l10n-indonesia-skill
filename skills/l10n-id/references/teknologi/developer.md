@@ -29,6 +29,8 @@ Gunakan hanya untuk domain ini. Padanan kerja; ikuti konsep dan glosarium proyek
 | request / response / payload | permintaan / respons / payload | API literal tetap. |
 | log / trace | log / jejak atau trace | Trace sebagai aksi: lacak; log masuk adalah frasa lain. |
 | performance / throughput / latency | kinerja / throughput / latensi | Throughput bisa laju pemrosesan; jangan samakan semua dengan kecepatan. |
+| index / query / transaction / deadlock | indeks / kueri / transaksi / deadlock | Jaga istilah basis data agar tidak rancu dengan transaksi keuangan. |
+| replica / shard / failover / SLO / SLA | replika / shard / failover / SLO / SLA | Jangan menerjemahkan singkatan observabilitas yang menjadi kontrak teknis. |
 
 - `Build` dapat berarti proses kompilasi atau artefak; `run` berarti jalankan/eksekusi, bukan selalu lari. `Branch` pada peta/organisasi bukan cabang Git. `Image` dalam UI kreatif bukan image kontainer.
 - Pertahankan literal perintah, nama API, flag, environment variable, identifier, dan nama fitur resmi.

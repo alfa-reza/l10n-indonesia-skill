@@ -17,6 +17,7 @@
 | attachment / embedded content | lampiran / konten tersemat | Lampiran bukan tautan. |
 | tap / swipe / pinch | ketuk / geser / cubit | Pertahankan instruksi gesture yang spesifik. |
 | incognito / private browsing | samaran / penjelajahan privat | Jangan menambah janji anonimitas. |
+| channel / role / timeout / slow mode | kanal atau channel / peran / jeda sementara (timeout) / mode lambat | Istilah moderasi forum/komunitas; jaga `spoiler tag` dan beda `thread` vs `forum`. |
 
 ## Live streaming dan penyiaran
 

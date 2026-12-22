@@ -16,4 +16,4 @@ Jaga nomor penerbangan, stasiun, rute, tanggal, zona waktu, status, ketentuan ba
 
 ## Otomotif dan infotainment
 
-`Range` dapat berarti perkiraan jarak tempuh, bukan rentang pengukuran. Bedakan `trip` perjalanan, `odometer` total jarak, `cruise control` pengendali kecepatan, `lane departure warning` peringatan keluar jalur, dan `lane keeping assist` bantuan menjaga lajur. Pertahankan tingkat urgensi, kondisi aktivasi dan batas kemampuan fitur; jangan mengubah peringatan menjadi jaminan keselamatan.
+`Range` dapat berarti perkiraan jarak tempuh, bukan rentang pengukuran. Bedakan `trip` perjalanan, `odometer` total jarak, `cruise control` pengendali kecepatan, `lane departure warning` peringatan keluar jalur, dan `lane keeping assist` bantuan menjaga lajur. Pertahankan tingkat urgensi, kondisi aktivasi dan batas kemampuan fitur; jangan mengubah peringatan menjadi jaminan keselamatan. Untuk kendaraan listrik (EV), bedakan daya pengisian (`kW`) dari kapasitas energi (`kWh`), jaga `SoC` (status pengisian baterai), `regenerative braking` (pengereman regeneratif), dan `idle fee` (biaya tunggu setelah penuh).
