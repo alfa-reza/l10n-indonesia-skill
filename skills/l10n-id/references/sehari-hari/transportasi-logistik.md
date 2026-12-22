@@ -13,3 +13,7 @@
 | one-way / round trip / return | Sekali jalan / pulang-pergi / perjalanan kembali; return barang berbeda. |
 
 Jaga nomor penerbangan, stasiun, rute, tanggal, zona waktu, status, ketentuan bagasi, pembatalan dan pengembalian biaya. Jangan mengasumsikan satu zona waktu Indonesia atau konversi mata uang. Gunakan terminologi operator aktual.
+
+## Otomotif dan infotainment
+
+`Range` dapat berarti perkiraan jarak tempuh, bukan rentang pengukuran. Bedakan `trip` perjalanan, `odometer` total jarak, `cruise control` pengendali kecepatan, `lane departure warning` peringatan keluar jalur, dan `lane keeping assist` bantuan menjaga lajur. Pertahankan tingkat urgensi, kondisi aktivasi dan batas kemampuan fitur; jangan mengubah peringatan menjadi jaminan keselamatan.

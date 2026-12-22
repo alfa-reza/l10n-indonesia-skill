@@ -24,9 +24,9 @@ Status: `terkonfirmasi`, `preferensi`, `perlu konteks`, `false positive`, `diper
 | `Edit profile` → `Ubah profil` | Preferensi/sah sesuai konteks, jangan paksa `Sunting profil`. |
 | `Cancel renewal` → `Hapus akun` | Accuracy (kritis): tindakan dan objek keliru. |
 
-Format jika pengguna tidak memberi format lain:
+Format ringkas jika pengguna tidak memberi format lain (tambah kolom kategori/dampak/status bila audit formal diminta):
 
-| Lokasi / key | Sumber | Saat ini | Usulan | Alasan | Kategori | Dampak | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| Lokasi | Sumber → saat ini | Usulan | Alasan |
+| --- | --- | --- | --- |
 
 Laporkan hanya cakupan yang diperiksa, jangan mengarang jumlah total atau dampak runtime. Jika memperbaiki file, catat pemeriksaan yang benar-benar dilakukan.

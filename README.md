@@ -1,10 +1,9 @@
 # Indonesian Localization Skill
 
-Satu Agent Skill terpadu untuk lokalisasi produk digital bahasa Indonesia (`id`, `id-ID`). Mengutamakan pengalaman pengguna, makna, fungsi, dan suara produk — bukan penerjemahan kata per kata atau kepatuhan kaku pada kamus.
+[![Rilis](https://img.shields.io/gitlab/v/release/alfa-reza/l10n-indonesia-skill?label=rilis)](https://gitlab.com/alfa-reza/l10n-indonesia-skill/-/releases)
+[![Locale: id | id-ID](https://img.shields.io/badge/locale-id%20%7C%20id--ID-red)](skills/l10n-id/SKILL.md)
 
-| Skill | Fungsi |
-| --- | --- |
-| [`l10n-id`](skills/l10n-id/SKILL.md) | Terjemahkan konten baru serta audit, LQA, proofreading, dan post-editing katalog locale lintas domain. |
+Satu Agent Skill terpadu ([`l10n-id`](skills/l10n-id/SKILL.md)) untuk lokalisasi produk digital bahasa Indonesia (`id`, `id-ID`). Mencakup terjemahan baru hingga audit, LQA, *proofreading*, dan *post-editing* katalog locale lintas domain, dengan mengutamakan pengalaman pengguna, makna, fungsi, dan suara produk dibanding terjemahan kata per kata.
 
 ## Instalasi
 
@@ -12,12 +11,30 @@ Satu Agent Skill terpadu untuk lokalisasi produk digital bahasa Indonesia (`id`,
 npx skills add https://gitlab.com/alfa-reza/l10n-indonesia-skill
 ```
 
-Atau unduh arsip `l10n-id-v1.0.0.zip` (atau versi terbaru) dari halaman **Releases** (di [GitLab](https://gitlab.com/alfa-reza/l10n-indonesia-skill/-/releases) atau mirror [GitHub](https://github.com/alfa-reza/l10n-indonesia-skill/releases)), lalu impor ke klien yang mendukung Agent Skills.
+Atau unduh arsip ZIP terbaru dari halaman **Releases** (di [GitLab](https://gitlab.com/alfa-reza/l10n-indonesia-skill/-/releases) atau mirror [GitHub](https://github.com/alfa-reza/l10n-indonesia-skill/releases)), lalu impor ke klien yang mendukung Agent Skills.
 
-## Struktur
+## Penggunaan
 
-Seluruh referensi disimpan satu kali (tanpa duplikasi) di `skills/l10n-id/references/`, dikelompokkan menurut bahasa, antarmuka, kualitas, format, dan domain aplikasi. Agen hanya memuat modul yang relevan sesuai tugas (terjemahan vs audit/LQA) dan 1–2 berkas domain sesuai fitur.
+Setelah terpasang, minta agen menggunakan `l10n-id` sesuai tugas. Contoh:
+
+- `"Terjemahkan string baru di id.po ke bahasa Indonesia yang alami untuk UI aplikasi ini."`
+- `"Audit file locale berikut dengan l10n-id: pisahkan kesalahan terbukti dari preferensi gaya."`
+
+## Cakupan & Struktur
+
+Seluruh 46 file referensi disimpan di `skills/l10n-id/references/` dalam 10 kategori, dan dimuat agen secara selektif sesuai konteks:
+
+- **Bahasa, antarmuka, dan kualitas:** `bahasa/`, `antarmuka/`, `kualitas/`
+- **Format katalog:** `format/` (Gettext, ICU/Fluent, Android/iOS, Qt, dan format string umum)
+- **Domain aplikasi:** `bisnis/`, `kreatif/`, `media/`, `sains/`, `sehari-hari/`, `teknologi/`
+
+> [!IMPORTANT]
+> Skill ini membantu proses lokalisasi menggunakan LLM. Sumber rujukan telah diolah sebelum digunakan, dan hasil terjemahan maupun audit tetap memerlukan peninjauan oleh penutur asli bahasa Indonesia.
+
+Daftar rujukan resmi: [sumber/README.md](sumber/README.md).
 
 ## Lisensi
 
-Creative Commons Attribution 4.0 International (CC BY 4.0).
+Seluruh konten dilisensikan di bawah **Creative Commons Attribution 4.0 International (CC BY 4.0)**. Lihat [LICENSE](LICENSE).
+
+[![License: CC BY 4.0](https://licensebuttons.net/l/by/4.0/88x31.png)](https://creativecommons.org/licenses/by/4.0/)

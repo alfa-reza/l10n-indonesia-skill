@@ -17,3 +17,9 @@
 | attachment / embedded content | lampiran / konten tersemat | Lampiran bukan tautan. |
 | tap / swipe / pinch | ketuk / geser / cubit | Pertahankan instruksi gesture yang spesifik. |
 | incognito / private browsing | samaran / penjelajahan privat | Jangan menambah janji anonimitas. |
+
+## Live streaming dan penyiaran
+
+- `Go live` = Mulai siaran langsung; `live` sebagai status = Sedang siaran langsung. `Stream key` adalah kunci streaming, bukan kunci video. Pertahankan nama protokol.
+- Bedakan `stream` (aliran media/siaran), `record` (rekam), `broadcast` (siarkan), `replay` (putar ulang), `buffering` (memuat buffer), `dropped frames` (frame terlewat) dan `latency` (latensi).
+- `Mute microphone`, `mute playback`, dan `mute chat` berbeda objek. `Unlisted` tidak sama dengan privat; status penonton, moderasi dan privasi bergantung pada produk.

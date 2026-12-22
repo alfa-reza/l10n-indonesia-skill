@@ -12,3 +12,7 @@
 | power / charge / current | Daya / muatan atau pengisian / arus; makna listrik berbeda. |
 
 Jaga perintah, status, unit, ambang, angka, arah, prosedur dan peringatan keselamatan. Jangan mengubah teks prosedur menjadi instruksi baru. Untuk UI fisik yang sempit, cek batas tampilan dan ikon. Bila terminologi keselamatan belum diketahui, verifikasi manual perangkat dan tinjauan ahli.
+
+## Smart home dan wearable
+
+`Arm/disarm` pada alarm berbeda dengan memasangkan atau menghidupkan perangkat. `Scene` dan `routine` dapat menunjuk preset keadaan dan urutan otomasi; cek istilah resmi. `Trigger` bukan aksi yang dijalankan setelah pemicu. `Battery low` tidak berarti perangkat offline; bedakan pengukuran langsung, estimasi dan status sinkronisasi. Untuk wearable, `active calories` berbeda dari total energi dan `resting heart rate` berbeda dari denyut saat latihan.

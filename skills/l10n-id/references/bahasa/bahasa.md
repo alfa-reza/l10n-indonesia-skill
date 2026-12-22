@@ -1,6 +1,6 @@
 # Bahasa Indonesia: tata bahasa dan disambiguasi
 
-- Analisis inti frasa dan lingkup modifier (DM), bukan balik urutan mekanis: `Layer mask` → `Masker lapisan`; `Mask layer` bisa berarti `Lapisan masker` (nomina) atau `Beri masker pada lapisan` (aksi).
+- Bedakan fungsi frasa sebelum menerjemahkan: `Layer mask` (nomina) → `Masker lapisan`, sedangkan `Mask layer` bisa berarti `Lapisan masker` (nomina) atau `Beri masker pada lapisan` (aksi).
 - Bedakan imperatif, proses, dan nomina: `Record` → `Rekam`, `Recording…` → `Merekam…`, `Recording` (hasil) → `Rekaman`.
 - Jangan terjemahkan `which` sebagai `yang mana` pada penghubung nonpertanyaan.
 - Bedakan `kami` (eksklusif) dan `kita` (inklusif) sesuai pelaku tindakan.

@@ -11,3 +11,7 @@
 | reading level / accessibility / accommodations | Tingkat bacaan / aksesibilitas / penyesuaian kebutuhan; jangan ubah hak atau syarat. |
 
 Sesuaikan bahasa dengan usia dan tujuan pedagogis, bukan menambahkan slang sebagai strategi default. Materi pelajaran, contoh, nama, jawaban, rumus, capaian dan penilaian bukan bebas diadaptasi. Gunakan terminologi kurikulum/produk yang berlaku; jangan menyederhanakan hingga mengubah konsep.
+
+## Manajemen referensi akademik
+
+`Citation` = sitasi/kutipan rujukan, `reference` = referensi, `bibliography` = daftar pustaka, `attachment` = lampiran, `collection` = koleksi, `import metadata` = impor metadata. Bedakan item koleksi dari file PDF yang dilampirkan. Nama style CSL, DOI, ISBN, nama penulis, judul sumber dan identifier tidak dilokalkan tanpa mandat.

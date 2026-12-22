@@ -17,3 +17,7 @@ Pilihan di bawah merupakan usulan berdasarkan konsep, bukan padanan wajib. Ikuti
 | assembly / part / sketch | rakitan / komponen / sketsa; assembly di CAD bukan bahasa assembly. |
 
 Pertahankan koordinat, satuan, sumbu X/Y/Z, matriks, konvensi tangan, toleransi, parameter dan nama modifier resmi. `Apply scale` → `Terapkan skala` bukan `Ubah ukuran` jika tindakan sebenarnya menerapkan transformasi.
+
+## EDA / desain elektronik
+
+`Schematic` = skema rangkaian, `footprint` = footprint atau pola tapak komponen, `net` = net/jaringan koneksi, `trace` = jalur PCB, `via` = via penghubung lapisan. Bedakan `ground` sebagai referensi listrik dari bidang ground; `clearance` jarak bebas, `width` lebar jalur. `DRC`, `ERC`, nomor pin dan nama net adalah kontrak teknis; jangan mengganti identifier.

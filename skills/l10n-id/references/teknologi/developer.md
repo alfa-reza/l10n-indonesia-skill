@@ -5,7 +5,6 @@ Gunakan hanya untuk domain ini. Padanan kerja; ikuti konsep dan glosarium proyek
 | Istilah | Default | Catatan |
 | --- | --- | --- |
 | commit | komit | Git upstream memakai komit; `git commit`, key `commit`, dan nama literal tetap. Jika glosarium resmi memilih commit, ikuti itu. |
-| commit message / commit SHA / commit hash | pesan komit / SHA komit / hash komit | Nama konsep utama lebih dahulu. |
 | repository / branch | repositori / cabang | Repository/branch sesuai proyek; kode tetap. |
 | merge / merge request | gabungkan (aksi) / merge request | Penggabungan (nomina); nama fitur bisa dipertahankan atau dilokalkan sesuai produk. |
 | pull request | pull request | Jangan diterjemahkan menjadi merge request pada platform yang membedakannya. |
@@ -21,8 +20,6 @@ Gunakan hanya untuk domain ini. Padanan kerja; ikuti konsep dan glosarium proyek
 | script / shell | skrip / shell | Shell literal atau nama shell jangan diterjemahkan. |
 | package / dependency / library | paket / dependensi / pustaka | Library yang dimaksud kode, bukan perpustakaan fisik. |
 | framework / runtime | framework / runtime | Kerangka kerja atau lingkungan runtime jika lebih jelas. |
-| server / host / client | server / host / klien | Peladen/inang sah jika proyek memakai; ketiga peran berbeda. |
-| cache / buffer | cache / buffer | Tembolok/penyangga sesuai proyek; bukan konsep sama. |
 | debug / bug | debug / bug | Jangan paksa awakutu/kutu pada UI developer. |
 | plugin / extension / add-on | plugin / ekstensi / pengaya | Nama tipe produk bisa berbeda; jangan gabungkan semuanya. |
 | network / proxy / gateway / port | jaringan / proksi / gateway / port | Ikuti glosarium domain; gateway bukan selalu router. |
@@ -33,5 +30,11 @@ Gunakan hanya untuk domain ini. Padanan kerja; ikuti konsep dan glosarium proyek
 | log / trace | log / jejak atau trace | Trace sebagai aksi: lacak; log masuk adalah frasa lain. |
 | performance / throughput / latency | kinerja / throughput / latensi | Throughput bisa laju pemrosesan; jangan samakan semua dengan kecepatan. |
 
-- `Build` dapat berarti proses kompilasi atau artefak; `run` berarti jalankan/eksekusi, bukan selalu lari. `Branch` pada peta/organisasi bukan cabang Git. `Image` dalam UI kreatif bukan image kontainer. `commit SHA` → `SHA komit` jika komit dipakai.
+- `Build` dapat berarti proses kompilasi atau artefak; `run` berarti jalankan/eksekusi, bukan selalu lari. `Branch` pada peta/organisasi bukan cabang Git. `Image` dalam UI kreatif bukan image kontainer.
 - Pertahankan literal perintah, nama API, flag, environment variable, identifier, dan nama fitur resmi.
+
+## CLI dan terminal
+
+- Bedakan keluaran yang dibaca manusia dari kode keluar, output JSON/CSV, flag, subcommand dan respons interaktif yang diproses program. Jangan mengubah kontrak mesin.
+- `Usage` → Penggunaan jika judul bantuan; `argument` / `option` → argumen / opsi; `command not found` berbeda dari perintah gagal; `permission denied` berbeda dari file tidak ditemukan.
+- Untuk prompt `[Y/n]`, pertahankan input yang diterima parser dan nilai default. Lokalkan petunjuknya jika implementasi mendukung; jangan mengganti Y menjadi T tanpa dukungan.
